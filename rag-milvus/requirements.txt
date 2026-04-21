@@ -1,0 +1,27 @@
+# RAG with Milvus - 依赖包
+
+# Milvus SDK
+pymilvus>=2.4.0
+
+# 嵌入模型
+sentence-transformers>=2.2.0
+# 如果用 OpenAI embedding
+# openai>=1.0.0
+
+# 文档处理
+langchain>=0.1.0
+langchain-community>=0.0.10
+pypdf>=3.0.0
+python-docx>=0.8.11
+beautifulsoup4>=4.12.0
+
+# LLM (用于生成答案)
+# openai>=1.0.0
+# 或使用本地模型
+# transformers>=4.30.0
+# torch>=2.0.0
+
+# 工具库
+python-dotenv>=1.0.0
+tqdm>=4.65.0
+numpy>=1.24.0

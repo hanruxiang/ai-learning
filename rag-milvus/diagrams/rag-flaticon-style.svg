@@ -1,0 +1,401 @@
+<svg width="900" height="1200" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <!-- 箭头标记 -->
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#8b5cf6"/>
+    </marker>
+
+    <!-- 渐变 -->
+    <linearGradient id="blue-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="green-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#047857;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="purple-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#6d28d9;stop-opacity:1"/>
+    </linearGradient>
+
+    <!-- 滤镜 -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.15"/>
+    </filter>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes flow {
+      to { stroke-dashoffset: -20; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes dataPulse {
+      0%, 100% { r: 4; opacity: 1; }
+      50% { r: 6; opacity: 0.6; }
+    }
+
+    .phase {
+      animation: fadeIn 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .phase-1 { animation-delay: 0s; }
+    .phase-2 { animation-delay: 2s; }
+    .phase-3 { animation-delay: 4s; }
+
+    .arrow-flow {
+      stroke-dasharray: 8, 4;
+      animation: flow 0.8s linear infinite;
+    }
+
+    .pulse {
+      animation: pulse 2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .blink {
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    .slide-in {
+      animation: slideIn 0.5s ease forwards;
+    }
+
+    .rotate {
+      animation: rotate 4s linear infinite;
+      transform-origin: center;
+    }
+
+    .data-particle {
+      animation: dataPulse 1.5s ease-in-out infinite;
+    }
+
+    text {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .icon-container {
+      transition: all 0.3s ease;
+    }
+
+    .icon-container:hover {
+      transform: scale(1.05);
+    }
+  </style>
+
+  <!-- 背景 -->
+  <rect width="900" height="1200" fill="#f8fafc"/>
+
+  <!-- 标题 -->
+  <g class="phase phase-1">
+    <rect x="250" y="20" width="400" height="50" rx="25" fill="url(#blue-gradient)" filter="url(#shadow)"/>
+    <text x="450" y="55" text-anchor="middle" font-size="24" font-weight="bold" fill="white">RAG 检索增强生成流程</text>
+  </g>
+
+  <!-- ==================== 阶段 1: 索引 ==================== -->
+  <g class="phase phase-1">
+    <!-- 容器背景 -->
+    <rect x="50" y="100" width="800" height="300" rx="20" fill="#eff6ff" stroke="#3b82f6" stroke-width="3" filter="url(#shadow)"/>
+
+    <!-- 阶段标题 -->
+    <rect x="70" y="115" width="200" height="40" rx="20" fill="#3b82f6"/>
+    <text x="170" y="143" text-anchor="middle" font-size="18" font-weight="bold" fill="white">阶段 1: 索引</text>
+
+    <!-- 文档输入图标 (Flaticon 风格) -->
+    <g class="icon-container float" transform="translate(100, 180)">
+      <!-- 文档图标 -->
+      <rect x="0" y="0" width="80" height="100" rx="8" fill="#fed7aa" stroke="#f97316" stroke-width="2"/>
+      <!-- 折角 -->
+      <path d="M 55 0 L 80 25 L 80 0 Z" fill="#fdba74"/>
+      <line x1="20" y1="30" x2="60" y2="30" stroke="#f97316" stroke-width="2"/>
+      <line x1="20" y1="50" x2="60" y2="50" stroke="#f97316" stroke-width="2"/>
+      <line x1="20" y1="70" x2="50" y2="70" stroke="#f97316" stroke-width="2"/>
+      <text x="40" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#9a3412">文档输入</text>
+      <text x="40" y="148" text-anchor="middle" font-size="10" fill="#9a3412">PDF/MD/TXT</text>
+    </g>
+
+    <!-- 箭头: 文档 -> 分割 -->
+    <line x1="220" y1="230" x2="300" y2="230" stroke="#3b82f6" stroke-width="3" marker-end="url(#arrow-blue)" class="arrow-flow"/>
+
+    <!-- 文档分割图标 -->
+    <g class="icon-container" transform="translate(310, 160)">
+      <rect x="0" y="0" width="160" height="100" rx="12" fill="url(#blue-gradient)" filter="url(#shadow)"/>
+      <text x="80" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="white">文档分割</text>
+
+      <!-- 分割块示意 -->
+      <g transform="translate(20, 45)">
+        <rect x="0" y="0" width="35" height="20" rx="4" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5"/>
+        <rect x="45" y="0" width="35" height="20" rx="4" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5"/>
+        <rect x="90" y="0" width="35" height="20" rx="4" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5"/>
+      </g>
+
+      <text x="80" y="88" text-anchor="middle" font-size="9" fill="white">recursive • semantic • sliding</text>
+    </g>
+
+    <!-- 箭头: 分割 -> 向量化 -->
+    <line x1="470" y1="210" x2="540" y2="210" stroke="#3b82f6" stroke-width="3" marker-end="url(#arrow-blue)" class="arrow-flow"/>
+
+    <!-- 向量化图标 -->
+    <g class="icon-container pulse" transform="translate(550, 160)">
+      <rect x="0" y="0" width="160" height="100" rx="12" fill="url(#blue-gradient)" filter="url(#shadow)"/>
+      <text x="80" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="white">向量化</text>
+
+      <!-- 向量示意图 -->
+      <g transform="translate(30, 50)">
+        <circle cx="15" cy="15" r="4" fill="#60a5fa" class="data-particle" style="animation-delay: 0s"/>
+        <circle cx="45" cy="15" r="4" fill="#60a5fa" class="data-particle" style="animation-delay: 0.2s"/>
+        <circle cx="75" cy="15" r="4" fill="#60a5fa" class="data-particle" style="animation-delay: 0.4s"/>
+        <circle cx="105" cy="15" r="4" fill="#60a5fa" class="data-particle" style="animation-delay: 0.6s"/>
+      </g>
+
+      <text x="80" y="88" text-anchor="middle" font-size="10" fill="white">Embedding Model • 384维</text>
+    </g>
+
+    <!-- 箭头: 向量化 -> Milvus -->
+    <line x1="630" y1="260" x2="630" y2="320" stroke="#3b82f6" stroke-width="3" marker-end="url(#arrow-blue)" class="arrow-flow"/>
+
+    <!-- Milvus 数据库图标 (Flaticon 风格) -->
+    <g class="icon-container blink" transform="translate(570, 330)">
+      <!-- 数据库圆柱体 -->
+      <ellipse cx="60" cy="15" rx="55" ry="15" fill="#60a5fa" stroke="#1e40af" stroke-width="2"/>
+      <rect x="5" y="15" width="110" height="50" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+      <ellipse cx="60" cy="65" rx="55" ry="15" fill="#2563eb" stroke="#1e40af" stroke-width="2"/>
+
+      <!-- 数据库分层线 -->
+      <ellipse cx="60" cy="30" rx="55" ry="15" fill="none" stroke="#1e40af" stroke-width="1"/>
+      <ellipse cx="60" cy="45" rx="55" ry="15" fill="none" stroke="#1e40af" stroke-width="1"/>
+
+      <text x="60" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Milvus</text>
+      <text x="60" y="60" text-anchor="middle" font-size="8" fill="white">HNSW • IVF_FLAT</text>
+    </g>
+  </g>
+
+  <!-- ==================== 阶段 2: 检索 ==================== -->
+  <g class="phase phase-2">
+    <!-- 容器背景 -->
+    <rect x="50" y="430" width="800" height="300" rx="20" fill="#ecfdf5" stroke="#10b981" stroke-width="3" filter="url(#shadow)"/>
+
+    <!-- 阶段标题 -->
+    <rect x="70" y="445" width="200" height="40" rx="20" fill="#10b981"/>
+    <text x="170" y="473" text-anchor="middle" font-size="18" font-weight="bold" fill="white">阶段 2: 检索</text>
+
+    <!-- 用户查询图标 -->
+    <g class="icon-container float" transform="translate(100, 510)">
+      <!-- 对话框图标 -->
+      <rect x="0" y="0" width="90" height="70" rx="15" fill="#fed7aa" stroke="#f97316" stroke-width="2"/>
+      <polygon points="20,70 35,85 50,70" fill="#fed7aa" stroke="#f97316" stroke-width="2"/>
+      <text x="45" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#9a3412">用户查询</text>
+      <text x="45" y="58" text-anchor="middle" font-size="10" fill="#9a3412">Query</text>
+    </g>
+
+    <!-- 箭头: 查询 -> 查询向量化 -->
+    <line x1="230" y1="545" x2="300" y2="545" stroke="#10b981" stroke-width="3" marker-end="url(#arrow-green)" class="arrow-flow"/>
+
+    <!-- 查询向量化图标 -->
+    <g class="icon-container" transform="translate(310, 500)">
+      <rect x="0" y="0" width="150" height="90" rx="12" fill="url(#green-gradient)" filter="url(#shadow)"/>
+      <text x="75" y="25" text-anchor="middle" font-size="14" font-weight="bold" fill="white">查询向量化</text>
+
+      <!-- 向量箭头 -->
+      <g transform="translate(45, 45)">
+        <path d="M 0 15 L 50 15" stroke="white" stroke-width="2" marker-end="url(#arrow-green)"/>
+        <text x="25" y="10" text-anchor="middle" font-size="10" fill="white">向量</text>
+      </g>
+
+      <text x="75" y="78" text-anchor="middle" font-size="9" fill="white">同 Embedding Model</text>
+    </g>
+
+    <!-- 箭头: 查询向量 -> 相似度搜索 -->
+    <line x1="460" y1="545" x2="530" y2="545" stroke="#10b981" stroke-width="3" marker-end="url(#arrow-green)" class="arrow-flow"/>
+
+    <!-- 相似度搜索图标 -->
+    <g class="icon-container pulse" transform="translate(540, 490)">
+      <rect x="0" y="0" width="170" height="110" rx="12" fill="url(#green-gradient)" filter="url(#shadow)"/>
+      <text x="85" y="25" text-anchor="middle" font-size="14" font-weight="bold" fill="white">相似度搜索</text>
+
+      <!-- 搜索公式 -->
+      <text x="85" y="50" text-anchor="middle" font-size="11" fill="white">cosine_similarity</text>
+
+      <!-- 匹配图标 -->
+      <g transform="translate(50, 60)">
+        <circle cx="15" cy="15" r="10" fill="none" stroke="white" stroke-width="2"/>
+        <circle cx="55" cy="15" r="10" fill="none" stroke="white" stroke-width="2"/>
+        <line x1="25" y1="15" x2="45" y2="15" stroke="white" stroke-width="2"/>
+        <text x="35" y="35" text-anchor="middle" font-size="9" fill="white">Top-K</text>
+      </g>
+
+      <text x="85" y="98" text-anchor="middle" font-size="10" fill="white">K = 3~5</text>
+    </g>
+
+    <!-- 箭头: 搜索 -> Milvus -->
+    <line x1="625" y1="600" x2="625" y2="640" stroke="#10b981" stroke-width="3" marker-end="url(#arrow-green)" class="arrow-flow"/>
+
+    <!-- Milvus 检索图标 -->
+    <g class="icon-container" transform="translate(565, 650)">
+      <ellipse cx="60" cy="12" rx="50" ry="12" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+      <rect x="10" y="12" width="100" height="35" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+      <ellipse cx="60" cy="47" rx="50" ry="12" fill="#2563eb" stroke="#1e40af" stroke-width="2"/>
+      <text x="60" y="32" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Milvus</text>
+    </g>
+
+    <!-- 箭头: Milvus -> 结果 -->
+    <line x1="565" y1="685" x2="330" y2="685" stroke="#10b981" stroke-width="3" marker-end="url(#arrow-green)" class="arrow-flow"/>
+
+    <!-- Top-K 结果图标 -->
+    <g class="icon-container wave" transform="translate(170, 645)">
+      <rect x="0" y="0" width="150" height="80" rx="12" fill="#6ee7b7" stroke="#047857" stroke-width="2" filter="url(#shadow)"/>
+      <text x="75" y="25" text-anchor="middle" font-size="14" font-weight="bold" fill="#065f46">Top-K 结果</text>
+
+      <!-- 文档块堆叠 -->
+      <g transform="translate(30, 35)">
+        <rect x="0" y="0" width="90" height="12" rx="3" fill="#047857"/>
+        <rect x="0" y="16" width="90" height="12" rx="3" fill="#047857"/>
+        <rect x="0" y="32" width="90" height="12" rx="3" fill="#047857"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== 阶段 3: 生成 ==================== -->
+  <g class="phase phase-3">
+    <!-- 容器背景 -->
+    <rect x="50" y="760" width="800" height="300" rx="20" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="3" filter="url(#shadow)"/>
+
+    <!-- 阶段标题 -->
+    <rect x="70" y="775" width="200" height="40" rx="20" fill="#8b5cf6"/>
+    <text x="170" y="803" text-anchor="middle" font-size="18" font-weight="bold" fill="white">阶段 3: 生成</text>
+
+    <!-- 上下文组装图标 -->
+    <g class="icon-container" transform="translate(150, 830)">
+      <rect x="0" y="0" width="200" height="100" rx="12" fill="url(#purple-gradient)" filter="url(#shadow)"/>
+      <text x="100" y="25" text-anchor="middle" font-size="14" font-weight="bold" fill="white">上下文组装</text>
+
+      <!-- 组装示意 -->
+      <g transform="translate(30, 40)">
+        <rect x="0" y="0" width="50" height="30" rx="5" fill="#a78bfa" stroke="white" stroke-width="1"/>
+        <text x="25" y="20" text-anchor="middle" font-size="8" fill="white">Query</text>
+
+        <text x="65" y="20" text-anchor="middle" font-size="14" fill="white">+</text>
+
+        <rect x="80" y="0" width="50" height="30" rx="5" fill="#a78bfa" stroke="white" stroke-width="1"/>
+        <text x="105" y="20" text-anchor="middle" font-size="8" fill="white">Docs</text>
+      </g>
+
+      <text x="100" y="88" text-anchor="middle" font-size="11" fill="white">→ Prompt</text>
+    </g>
+
+    <!-- 箭头: 上下文 -> LLM -->
+    <line x1="350" y1="880" x2="440" y2="880" stroke="#8b5cf6" stroke-width="3" marker-end="url(#arrow-purple)" class="arrow-flow"/>
+
+    <!-- LLM 处理图标 -->
+    <g class="icon-container pulse" transform="translate(450, 820)">
+      <!-- AI 大脑图标 -->
+      <ellipse cx="80" cy="60" rx="90" ry="70" fill="#ddd6fe" stroke="#6d28d9" stroke-width="3"/>
+
+      <!-- 大脑纹理 -->
+      <path d="M 30 40 Q 50 30 70 40" stroke="#a78bfa" stroke-width="2" fill="none"/>
+      <path d="M 40 60 Q 60 50 80 60" stroke="#a78bfa" stroke-width="2" fill="none"/>
+      <path d="M 50 80 Q 70 70 90 80" stroke="#a78bfa" stroke-width="2" fill="none"/>
+
+      <text x="80" y="55" text-anchor="middle" font-size="18" font-weight="bold" fill="#5b21b6">LLM</text>
+      <text x="80" y="75" text-anchor="middle" font-size="10" fill="#5b21b6">GPT-4 / Claude</text>
+      <text x="80" y="92" text-anchor="middle" font-size="11" fill="#5b21b6">生成答案</text>
+
+      <!-- 旋转光环 -->
+      <ellipse cx="80" cy="110" rx="50" ry="8" fill="#a78bfa" opacity="0.4" class="rotate"/>
+    </g>
+
+    <!-- 箭头: LLM -> 答案 -->
+    <line x1="620" y1="880" x2="700" y2="880" stroke="#8b5cf6" stroke-width="3" marker-end="url(#arrow-purple)" class="arrow-flow"/>
+
+    <!-- 最终答案图标 -->
+    <g class="icon-container blink" transform="translate(710, 840)">
+      <ellipse cx="35" cy="40" rx="30" ry="50" fill="#a7f3d0" stroke="#047857" stroke-width="2"/>
+      <text x="35" y="35" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">答案</text>
+      <text x="35" y="52" text-anchor="middle" font-size="16" fill="#065f46">✓</text>
+    </g>
+
+    <!-- 连接线: 检索 -> 生成 -->
+    <line x1="245" y1="725" x2="245" y2="830" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="8,4" marker-end="url(#arrow-purple)" class="arrow-flow"/>
+  </g>
+
+  <!-- ==================== 流程编号 ==================== -->
+  <g>
+    <circle cx="30" cy="250" r="25" fill="#3b82f6" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+    <text x="30" y="258" text-anchor="middle" font-size="20" font-weight="bold" fill="white">1</text>
+
+    <circle cx="30" cy="580" r="25" fill="#10b981" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+    <text x="30" y="588" text-anchor="middle" font-size="20" font-weight="bold" fill="white">2</text>
+
+    <circle cx="30" cy="910" r="25" fill="#8b5cf6" stroke="white" stroke-width="3" filter="url(#shadow)"/>
+    <text x="30" y="918" text-anchor="middle" font-size="20" font-weight="bold" fill="white">3</text>
+  </g>
+
+  <!-- ==================== 图例 ==================== -->
+  <g transform="translate(50, 1100)">
+    <rect x="0" y="0" width="800" height="70" rx="15" fill="white" stroke="#e5e7eb" stroke-width="2"/>
+
+    <circle cx="40" cy="35" r="10" fill="#3b82f6"/>
+    <text x="60" y="40" font-size="13" fill="#64748b">索引阶段</text>
+
+    <circle cx="180" cy="35" r="10" fill="#10b981"/>
+    <text x="200" y="40" font-size="13" fill="#64748b">检索阶段</text>
+
+    <circle cx="320" cy="35" r="10" fill="#8b5cf6"/>
+    <text x="340" y="40" font-size="13" fill="#64748b">生成阶段</text>
+
+    <circle cx="460" cy="35" r="10" fill="#fed7aa"/>
+    <text x="480" y="40" font-size="13" fill="#64748b">输入/输出</text>
+
+    <line x1="610" y1="35" x2="670" y2="35" stroke="#3b82f6" stroke-width="2" stroke-dasharray="8,4"/>
+    <text x="680" y="40" font-size="13" fill="#64748b">数据流向</text>
+  </g>
+</svg>

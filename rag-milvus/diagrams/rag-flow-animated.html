@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG 检索增强生成流程</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e40af;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        /* SVG 样式 */
+        #rag-svg {
+            width: 100%;
+            height: auto;
+            max-height: 700px;
+        }
+
+        /* 阶段容器动画 */
+        .phase-container {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .phase-container.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 数据流动画 */
+        .data-flow {
+            stroke-dasharray: 10, 5;
+            animation: flow 1s linear infinite;
+        }
+
+        @keyframes flow {
+            to {
+                stroke-dashoffset: -15;
+            }
+        }
+
+        /* 脉冲动画 */
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.05);
+            }
+        }
+
+        /* 向量动画 */
+        .vector-particle {
+            animation: vectorMove 2s ease-in-out infinite;
+        }
+
+        @keyframes vectorMove {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+        }
+
+        /* 闪烁动画 */
+        .blink {
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* 旋转动画 */
+        .rotate {
+            animation: rotate 3s linear infinite;
+            transform-origin: center;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 波浪动画 */
+        .wave {
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-5px);
+            }
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* 文字淡入 */
+        .text-fade-in {
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* 进度指示器 */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* 图例 */
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 RAG 检索增强生成流程</h1>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="startAnimation()">▶ 播放动画</button>
+            <button class="btn btn-secondary" onclick="resetAnimation()">↺ 重置</button>
+            <button class="btn btn-secondary" onclick="toggleLoop()">🔁 循环: <span id="loop-status">开</span></button>
+        </div>
+
+        <svg id="rag-svg" viewBox="0 0 800 1100" xmlns="http://www.w3.org/2000/svg">
+            <!-- 定义 -->
+            <defs>
+                <!-- 箭头标记 -->
+                <marker id="arrowhead-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#3b82f6" />
+                </marker>
+                <marker id="arrowhead-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#10b981" />
+                </marker>
+                <marker id="arrowhead-purple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#8b5cf6" />
+                </marker>
+
+                <!-- 渐变 -->
+                <linearGradient id="blue-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="green-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#047857;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="purple-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#6d28d9;stop-opacity:1" />
+                </linearGradient>
+
+                <!-- 滤镜 -->
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                    <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+
+                <filter id="shadow">
+                    <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.2"/>
+                </filter>
+            </defs>
+
+            <!-- 阶段 1: 索引 -->
+            <g class="phase-container" id="phase1">
+                <!-- 背景容器 -->
+                <rect x="50" y="50" width="700" height="280" rx="15" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" filter="url(#shadow)"/>
+                <text x="70" y="85" font-size="20" font-weight="bold" fill="#1e40af">阶段 1: 索引 (Indexing)</text>
+
+                <!-- 文档输入 -->
+                <g class="pulse" id="docs-input">
+                    <ellipse cx="150" cy="160" rx="60" ry="40" fill="#fed7aa" stroke="#f97316" stroke-width="2"/>
+                    <text x="150" y="155" text-anchor="middle" font-size="14" fill="#9a3412">文档输入</text>
+                    <text x="150" y="175" text-anchor="middle" font-size="11" fill="#9a3412">PDF/MD/TXT</text>
+                </g>
+
+                <!-- 箭头: 文档 -> 分割 -->
+                <line x1="210" y1="160" x2="280" y2="160" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead-blue)" class="data-flow" id="arrow-docs-split"/>
+
+                <!-- 文档分割 -->
+                <g id="split-process">
+                    <rect x="290" y="120" width="140" height="80" rx="10" fill="url(#blue-gradient)" filter="url(#shadow)"/>
+                    <text x="360" y="145" text-anchor="middle" font-size="15" fill="white" font-weight="bold">文档分割</text>
+                    <text x="310" y="170" font-size="10" fill="white">• recursive</text>
+                    <text x="310" y="185" font-size="10" fill="white">• semantic</text>
+                    <text x="310" y="200" font-size="10" fill="white">• sliding_window</text>
+
+                    <!-- 分割块示意 -->
+                    <g id="chunk-blocks">
+                        <rect x="320" y="215" width="25" height="15" rx="3" fill="#93c5fd" stroke="#3b82f6" stroke-width="1"/>
+                        <rect x="350" y="215" width="25" height="15" rx="3" fill="#93c5fd" stroke="#3b82f6" stroke-width="1"/>
+                        <rect x="380" y="215" width="25" height="15" rx="3" fill="#93c5fd" stroke="#3b82f6" stroke-width="1"/>
+                    </g>
+                </g>
+
+                <!-- 箭头: 分割 -> 向量化 -->
+                <line x1="430" y1="160" x2="500" y2="160" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead-blue)" class="data-flow" id="arrow-split-vector"/>
+
+                <!-- 向量化 -->
+                <g id="vector-process">
+                    <rect x="510" y="120" width="140" height="80" rx="10" fill="url(#blue-gradient)" filter="url(#shadow)"/>
+                    <text x="580" y="145" text-anchor="middle" font-size="15" fill="white" font-weight="bold">向量化</text>
+                    <text x="580" y="170" text-anchor="middle" font-size="11" fill="white">Embedding Model</text>
+                    <text x="580" y="188" text-anchor="middle" font-size="10" fill="white">384 维向量</text>
+
+                    <!-- 向量粒子动画 -->
+                    <g id="vector-particles">
+                        <circle cx="550" cy="210" r="4" fill="#60a5fa" class="vector-particle" style="animation-delay: 0s"/>
+                        <circle cx="580" cy="210" r="4" fill="#60a5fa" class="vector-particle" style="animation-delay: 0.3s"/>
+                        <circle cx="610" cy="210" r="4" fill="#60a5fa" class="vector-particle" style="animation-delay: 0.6s"/>
+                    </g>
+                </g>
+
+                <!-- 箭头: 向量化 -> Milvus -->
+                <line x1="580" y1="200" x2="580" y2="260" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead-blue)" class="data-flow" id="arrow-vector-milvus"/>
+
+                <!-- Milvus 数据库 -->
+                <g id="milvus-db" class="blink">
+                    <ellipse cx="580" cy="290" rx="70" ry="35" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+                    <text x="580" y="285" text-anchor="middle" font-size="16" fill="white" font-weight="bold">Milvus</text>
+                    <text x="580" y="305" text-anchor="middle" font-size="9" fill="white">索引: HNSW, IVF_FLAT</text>
+                </g>
+            </g>
+
+            <!-- 阶段 2: 检索 -->
+            <g class="phase-container" id="phase2">
+                <!-- 背景容器 -->
+                <rect x="50" y="360" width="700" height="280" rx="15" fill="#ecfdf5" stroke="#10b981" stroke-width="2" filter="url(#shadow)"/>
+                <text x="70" y="395" font-size="20" font-weight="bold" fill="#047857">阶段 2: 检索 (Retrieval)</text>
+
+                <!-- 用户查询 -->
+                <g class="pulse" id="user-query">
+                    <ellipse cx="150" cy="480" rx="60" ry="40" fill="#fed7aa" stroke="#f97316" stroke-width="2"/>
+                    <text x="150" y="475" text-anchor="middle" font-size="14" fill="#9a3412">用户查询</text>
+                    <text x="150" y="495" text-anchor="middle" font-size="11" fill="#9a3412">Query</text>
+                </g>
+
+                <!-- 箭头: 查询 -> 查询向量化 -->
+                <line x1="210" y1="480" x2="280" y2="480" stroke="#10b981" stroke-width="2" marker-end="url(#arrowhead-green)" class="data-flow" id="arrow-query-vector"/>
+
+                <!-- 查询向量化 -->
+                <g id="query-vector-process">
+                    <rect x="290" y="440" width="140" height="80" rx="10" fill="url(#green-gradient)" filter="url(#shadow)"/>
+                    <text x="360" y="465" text-anchor="middle" font-size="15" fill="white" font-weight="bold">查询向量化</text>
+                    <text x="360" y="490" text-anchor="middle" font-size="11" fill="white">同 Embedding Model</text>
+                    <text x="360" y="510" text-anchor="middle" font-size="12" fill="white">→ 向量</text>
+                </g>
+
+                <!-- 箭头: 查询向量 -> 相似度搜索 -->
+                <line x1="430" y1="480" x2="510" y2="480" stroke="#10b981" stroke-width="2" marker-end="url(#arrowhead-green)" class="data-flow" id="arrow-vector-search"/>
+
+                <!-- 相似度搜索 -->
+                <g id="similarity-search">
+                    <rect x="520" y="430" width="160" height="100" rx="10" fill="url(#green-gradient)" filter="url(#shadow)"/>
+                    <text x="600" y="455" text-anchor="middle" font-size="15" fill="white" font-weight="bold">相似度搜索</text>
+                    <text x="600" y="480" text-anchor="middle" font-size="11" fill="white">cosine_similarity</text>
+                    <text x="600" y="500" text-anchor="middle" font-size="12" fill="white">Top-K 结果</text>
+                    <text x="600" y="518" text-anchor="middle" font-size="10" fill="white">K = 3~5</text>
+                </g>
+
+                <!-- 箭头: 搜索 -> Milvus -->
+                <line x1="600" y1="530" x2="600" y2="570" stroke="#10b981" stroke-width="2" marker-end="url(#arrowhead-green)" class="data-flow" id="arrow-search-milvus"/>
+
+                <!-- Milvus 检索 -->
+                <g id="milvus-retrieve">
+                    <ellipse cx="600" cy="600" rx="50" ry="25" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+                    <text x="600" y="605" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Milvus</text>
+                </g>
+
+                <!-- 箭头: Milvus -> 结果 -->
+                <line x1="550" y1="600" x2="300" y2="600" stroke="#10b981" stroke-width="2" marker-end="url(#arrowhead-green)" class="data-flow" id="arrow-milvus-results"/>
+
+                <!-- Top-K 结果 -->
+                <g id="topk-results" class="wave">
+                    <rect x="170" y="565" width="140" height="70" rx="10" fill="#6ee7b7" stroke="#047857" stroke-width="2" filter="url(#shadow)"/>
+                    <text x="240" y="590" text-anchor="middle" font-size="14" fill="#065f46" font-weight="bold">Top-K 结果</text>
+                    <text x="240" y="615" text-anchor="middle" font-size="11" fill="#065f46">相关文档块 + 分数</text>
+                </g>
+            </g>
+
+            <!-- 阶段 3: 生成 -->
+            <g class="phase-container" id="phase3">
+                <!-- 背景容器 -->
+                <rect x="50" y="670" width="700" height="280" rx="15" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2" filter="url(#shadow)"/>
+                <text x="70" y="705" font-size="20" font-weight="bold" fill="#6d28d9">阶段 3: 生成 (Generation)</text>
+
+                <!-- 上下文组装 -->
+                <g id="context-assemble">
+                    <rect x="180" y="740" width="180" height="100" rx="10" fill="url(#purple-gradient)" filter="url(#shadow)"/>
+                    <text x="270" y="765" text-anchor="middle" font-size="15" fill="white" font-weight="bold">上下文组装</text>
+                    <text x="270" y="790" text-anchor="middle" font-size="12" fill="white">Query + Top-K 文档</text>
+                    <text x="270" y="815" text-anchor="middle" font-size="12" fill="white">→ Prompt</text>
+                </g>
+
+                <!-- 箭头: 上下文 -> LLM -->
+                <line x1="360" y1="790" x2="450" y2="790" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrowhead-purple)" class="data-flow" id="arrow-context-llm"/>
+
+                <!-- LLM 处理 -->
+                <g id="llm-process" class="pulse">
+                    <ellipse cx="530" cy="790" rx="80" ry="60" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2"/>
+                    <text x="530" y="775" text-anchor="middle" font-size="18" fill="#5b21b6" font-weight="bold">LLM</text>
+                    <text x="530" y="800" text-anchor="middle" font-size="11" fill="#5b21b6">GPT-4 / Claude</text>
+                    <text x="530" y="820" text-anchor="middle" font-size="12" fill="#5b21b6">生成答案</text>
+
+                    <!-- AI 脑袋装饰 -->
+                    <ellipse cx="530" cy="840" rx="40" ry="8" fill="#a78bfa" opacity="0.6"/>
+                </g>
+
+                <!-- 箭头: LLM -> 答案 -->
+                <line x1="610" y1="790" x2="690" y2="790" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrowhead-purple)" class="data-flow" id="arrow-llm-output"/>
+
+                <!-- 最终答案 -->
+                <g id="final-answer" class="blink">
+                    <ellipse cx="720" cy="790" rx="25" ry="50" fill="#a7f3d0" stroke="#047857" stroke-width="2"/>
+                    <text x="720" y="785" text-anchor="middle" font-size="12" fill="#065f46" font-weight="bold">答案</text>
+                    <text x="720" y="800" text-anchor="middle" font-size="10" fill="#065f46">✓</text>
+                </g>
+
+                <!-- 连接线: 检索 -> 生成 -->
+                <line x1="240" y1="635" x2="240" y2="740" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowhead-purple)" id="arrow-phase2-3"/>
+            </g>
+
+            <!-- 流程编号标记 -->
+            <g id="phase-numbers">
+                <circle cx="30" cy="190" r="20" fill="#3b82f6" stroke="white" stroke-width="2"/>
+                <text x="30" y="197" text-anchor="middle" font-size="18" fill="white" font-weight="bold">1</text>
+
+                <circle cx="30" cy="500" r="20" fill="#10b981" stroke="white" stroke-width="2"/>
+                <text x="30" y="507" text-anchor="middle" font-size="18" fill="white" font-weight="bold">2</text>
+
+                <circle cx="30" cy="810" r="20" fill="#8b5cf6" stroke="white" stroke-width="2"/>
+                <text x="30" y="817" text-anchor="middle" font-size="18" fill="white" font-weight="bold">3</text>
+            </g>
+        </svg>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #3b82f6;"></div>
+                <span>索引阶段</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #10b981;"></div>
+                <span>检索阶段</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #8b5cf6;"></div>
+                <span>生成阶段</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background: #fed7aa;"></div>
+                <span>输入/输出</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let animationTimeout = [];
+        let isLooping = true;
+        let currentAnimation = null;
+
+        function startAnimation() {
+            resetAnimation();
+            animatePhase1();
+        }
+
+        function animatePhase1() {
+            const phase1 = document.getElementById('phase1');
+            phase1.classList.add('active');
+            updateProgress(33);
+
+            // 阶段1动画序列
+            setTimeout(() => {
+                animateArrow('arrow-docs-split');
+            }, 500);
+
+            setTimeout(() => {
+                document.getElementById('split-process').classList.add('pulse');
+                document.getElementById('chunk-blocks').style.opacity = '1';
+            }, 1500);
+
+            setTimeout(() => {
+                animateArrow('arrow-split-vector');
+            }, 2500);
+
+            setTimeout(() => {
+                document.getElementById('vector-process').classList.add('pulse');
+                document.getElementById('vector-particles').style.opacity = '1';
+            }, 3500);
+
+            setTimeout(() => {
+                animateArrow('arrow-vector-milvus');
+            }, 4500);
+
+            setTimeout(() => {
+                document.getElementById('milvus-db').classList.add('pulse');
+            }, 5500);
+
+            setTimeout(() => {
+                animatePhase2();
+            }, 6500);
+        }
+
+        function animatePhase2() {
+            const phase2 = document.getElementById('phase2');
+            phase2.classList.add('active');
+            updateProgress(66);
+
+            setTimeout(() => {
+                animateArrow('arrow-query-vector');
+            }, 500);
+
+            setTimeout(() => {
+                document.getElementById('query-vector-process').classList.add('pulse');
+            }, 1500);
+
+            setTimeout(() => {
+                animateArrow('arrow-vector-search');
+            }, 2500);
+
+            setTimeout(() => {
+                document.getElementById('similarity-search').classList.add('pulse');
+            }, 3500);
+
+            setTimeout(() => {
+                animateArrow('arrow-search-milvus');
+            }, 4500);
+
+            setTimeout(() => {
+                animateArrow('arrow-milvus-results');
+            }, 5500);
+
+            setTimeout(() => {
+                document.getElementById('topk-results').classList.add('pulse');
+            }, 6500);
+
+            setTimeout(() => {
+                animatePhase3();
+            }, 7500);
+        }
+
+        function animatePhase3() {
+            const phase3 = document.getElementById('phase3');
+            phase3.classList.add('active');
+            updateProgress(100);
+
+            setTimeout(() => {
+                animateArrow('arrow-phase2-3');
+            }, 500);
+
+            setTimeout(() => {
+                document.getElementById('context-assemble').classList.add('pulse');
+            }, 1500);
+
+            setTimeout(() => {
+                animateArrow('arrow-context-llm');
+            }, 2500);
+
+            setTimeout(() => {
+                document.getElementById('llm-process').classList.add('pulse');
+            }, 3500);
+
+            setTimeout(() => {
+                animateArrow('arrow-llm-output');
+            }, 4500);
+
+            setTimeout(() => {
+                document.getElementById('final-answer').classList.add('pulse');
+            }, 5500);
+
+            // 循环播放
+            if (isLooping) {
+                currentAnimation = setTimeout(() => {
+                    resetAnimation();
+                    startAnimation();
+                }, 7500);
+            }
+        }
+
+        function animateArrow(arrowId) {
+            const arrow = document.getElementById(arrowId);
+            if (arrow) {
+                arrow.style.animation = 'none';
+                arrow.offsetHeight; // 触发重排
+                arrow.style.animation = 'flow 0.5s linear';
+            }
+        }
+
+        function resetAnimation() {
+            // 清除所有动画
+            const phases = ['phase1', 'phase2', 'phase3'];
+            phases.forEach(id => {
+                document.getElementById(id).classList.remove('active');
+            });
+
+            // 重置所有脉冲效果
+            document.querySelectorAll('.pulse').forEach(el => {
+                el.classList.remove('pulse');
+            });
+
+            // 重置进度条
+            updateProgress(0);
+
+            // 清除定时器
+            animationTimeout.forEach(t => clearTimeout(t));
+            animationTimeout = [];
+            if (currentAnimation) {
+                clearTimeout(currentAnimation);
+                currentAnimation = null;
+            }
+        }
+
+        function updateProgress(percent) {
+            document.getElementById('progress-fill').style.width = percent + '%';
+        }
+
+        function toggleLoop() {
+            isLooping = !isLooping;
+            document.getElementById('loop-status').textContent = isLooping ? '开' : '关';
+        }
+
+        // 页面加载后自动播放
+        window.addEventListener('load', () => {
+            setTimeout(startAnimation, 500);
+        });
+
+        // 添加键盘控制
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                startAnimation();
+            } else if (e.code === 'KeyR') {
+                resetAnimation();
+            } else if (e.code === 'KeyL') {
+                toggleLoop();
+            }
+        });
+    </script>
+</body>
+</html>

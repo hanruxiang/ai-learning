@@ -1,0 +1,289 @@
+<svg width="1440" height="920" viewBox="0 0 1440 920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5efe2"/>
+      <stop offset="55%" stop-color="#efe4cf"/>
+      <stop offset="100%" stop-color="#e7d7bd"/>
+    </linearGradient>
+    <linearGradient id="inkCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffaf2"/>
+      <stop offset="100%" stop-color="#f4ebdb"/>
+    </linearGradient>
+    <linearGradient id="indexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cf5c36"/>
+      <stop offset="100%" stop-color="#a13f26"/>
+    </linearGradient>
+    <linearGradient id="queryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f7a6b"/>
+      <stop offset="100%" stop-color="#145649"/>
+    </linearGradient>
+    <linearGradient id="storeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#284b63"/>
+      <stop offset="100%" stop-color="#1d3547"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#50361e" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arrowWarm" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#cf5c36"/>
+    </marker>
+    <marker id="arrowCool" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#1f7a6b"/>
+    </marker>
+    <marker id="arrowSlate" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#284b63"/>
+    </marker>
+    <path id="p-index-1" d="M250 264 C330 264, 370 264, 450 264"/>
+    <path id="p-index-2" d="M600 264 C660 264, 700 264, 770 264"/>
+    <path id="p-index-3" d="M920 264 C970 264, 1020 264, 1098 264"/>
+    <path id="p-query-1" d="M250 604 C330 604, 370 604, 450 604"/>
+    <path id="p-query-2" d="M600 604 C670 604, 720 604, 770 604"/>
+    <path id="p-query-3" d="M920 604 C990 604, 1040 604, 1098 604"/>
+    <path id="p-query-4" d="M1170 660 C1160 720, 1040 748, 905 748"/>
+  </defs>
+
+  <style>
+    text {
+      font-family: Georgia, "Times New Roman", serif;
+      fill: #2f2418;
+    }
+    .mono {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    .panel {
+      fill: url(#inkCard);
+      stroke: #6b4f32;
+      stroke-width: 1.4;
+      filter: url(#softShadow);
+    }
+    .lane {
+      fill: rgba(255,255,255,0.28);
+      stroke: #8d6a47;
+      stroke-width: 1.2;
+      stroke-dasharray: 8 8;
+    }
+    .nodeTitle {
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .small {
+      font-size: 14px;
+    }
+    .tiny {
+      font-size: 12px;
+    }
+    .caption {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .flowWarm, .flowCool, .flowSlate {
+      fill: none;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 14 10;
+      animation: dash 1.2s linear infinite;
+    }
+    .flowWarm { stroke: #cf5c36; }
+    .flowCool { stroke: #1f7a6b; }
+    .flowSlate { stroke: #284b63; }
+    .pulse {
+      animation: pulse 2.4s ease-in-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .appearA { animation: fadeUp .7s ease-out both; }
+    .appearB { animation: fadeUp .7s ease-out .5s both; }
+    .appearC { animation: fadeUp .7s ease-out 1.0s both; }
+    .appearD { animation: fadeUp .7s ease-out 1.5s both; }
+    .appearE { animation: fadeUp .7s ease-out 2.0s both; }
+    .appearF { animation: fadeUp .7s ease-out 2.5s both; }
+    .appearG { animation: fadeUp .7s ease-out 3.0s both; }
+    .appearH { animation: fadeUp .7s ease-out 3.5s both; }
+    .appearI { animation: fadeUp .7s ease-out 4.0s both; }
+    .appearJ { animation: fadeUp .7s ease-out 4.5s both; }
+    @keyframes dash {
+      to { stroke-dashoffset: -48; }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <rect width="1440" height="920" fill="url(#bg)"/>
+  <rect x="26" y="26" width="1388" height="868" rx="28" fill="none" stroke="#5d4329" stroke-width="2.2"/>
+
+  <text x="64" y="86" font-size="40" font-weight="700">RAG Milvus 工程代码讲解动画</text>
+  <text x="64" y="118" class="small">按当前代码真实实现绘制：索引、检索、上下文组装；未真正调用 LLM</text>
+  <text x="64" y="154" class="mono tiny">main.py / index_with_mirror.py / rag_query.py / modules/document_splitter.py / modules/milvus_store.py / modules/rag_retriever.py</text>
+
+  <rect x="44" y="188" width="1166" height="300" rx="28" class="lane"/>
+  <rect x="44" y="528" width="1166" height="300" rx="28" class="lane"/>
+  <text x="72" y="222" class="caption" fill="#8a331f">索引链路</text>
+  <text x="72" y="562" class="caption" fill="#16584d">查询链路</text>
+
+  <g class="appearA">
+    <rect x="92" y="236" width="160" height="106" rx="20" class="panel"/>
+    <rect x="108" y="252" width="128" height="74" rx="14" fill="#f2c078" stroke="#8d5c22" stroke-width="1.5"/>
+    <text x="172" y="282" text-anchor="middle" class="nodeTitle">文档目录</text>
+    <text x="172" y="306" text-anchor="middle" class="small mono">data/</text>
+    <text x="172" y="327" text-anchor="middle" class="tiny">PDF / MD / TXT / HTML / DOCX</text>
+  </g>
+
+  <g class="appearB">
+    <rect x="450" y="204" width="150" height="120" rx="22" fill="url(#indexGrad)" stroke="#7a2f1d" stroke-width="1.6" filter="url(#softShadow)"/>
+    <text x="525" y="240" text-anchor="middle" font-size="24" font-weight="700" fill="#fff8f1">加载与分块</text>
+    <text x="525" y="267" text-anchor="middle" class="tiny" fill="#fff8f1">DocumentLoader.load_directory()</text>
+    <text x="525" y="286" text-anchor="middle" class="tiny" fill="#fff8f1">create_splitter(strategy)</text>
+    <text x="525" y="305" text-anchor="middle" class="tiny" fill="#fff8f1">recursive / semantic / sliding</text>
+  </g>
+
+  <g class="appearC">
+    <rect x="770" y="204" width="150" height="120" rx="22" fill="url(#indexGrad)" stroke="#7a2f1d" stroke-width="1.6" filter="url(#softShadow)"/>
+    <text x="845" y="240" text-anchor="middle" font-size="24" font-weight="700" fill="#fff8f1">向量化</text>
+    <text x="845" y="268" text-anchor="middle" class="tiny" fill="#fff8f1">SentenceTransformer</text>
+    <text x="845" y="287" text-anchor="middle" class="tiny" fill="#fff8f1">all-MiniLM-L6-v2</text>
+    <text x="845" y="306" text-anchor="middle" class="tiny" fill="#fff8f1">384 维 embedding</text>
+  </g>
+
+  <g class="appearD">
+    <rect x="1098" y="188" width="92" height="152" rx="32" fill="url(#storeGrad)" stroke="#132634" stroke-width="1.6" filter="url(#softShadow)"/>
+    <ellipse cx="1144" cy="205" rx="46" ry="17" fill="#3e6987"/>
+    <ellipse cx="1144" cy="340" rx="46" ry="17" fill="#1a3242"/>
+    <text x="1144" y="246" text-anchor="middle" font-size="26" font-weight="700" fill="#f6fbff">Milvus</text>
+    <text x="1144" y="270" text-anchor="middle" class="tiny" fill="#f6fbff">Collection</text>
+    <text x="1144" y="289" text-anchor="middle" class="tiny" fill="#f6fbff">embedding</text>
+    <text x="1144" y="308" text-anchor="middle" class="tiny" fill="#f6fbff">HNSW / COSINE</text>
+  </g>
+
+  <g class="appearE">
+    <path d="M250 264 L450 264" class="flowWarm" marker-end="url(#arrowWarm)"/>
+    <path d="M600 264 L770 264" class="flowWarm" marker-end="url(#arrowWarm)"/>
+    <path d="M920 264 L1098 264" class="flowWarm" marker-end="url(#arrowWarm)"/>
+    <circle r="8" fill="#cf5c36">
+      <animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#p-index-1"/>
+      </animateMotion>
+    </circle>
+    <circle r="8" fill="#cf5c36">
+      <animateMotion dur="4.2s" begin="0.8s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#p-index-2"/>
+      </animateMotion>
+    </circle>
+    <circle r="8" fill="#cf5c36">
+      <animateMotion dur="4.2s" begin="1.6s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#p-index-3"/>
+      </animateMotion>
+    </circle>
+  </g>
+
+  <g class="appearF">
+    <rect x="92" y="576" width="160" height="106" rx="20" class="panel"/>
+    <rect x="112" y="594" width="120" height="54" rx="14" fill="#d5f1e8" stroke="#1f7a6b" stroke-width="1.5"/>
+    <text x="172" y="625" text-anchor="middle" class="nodeTitle">用户问题</text>
+    <text x="172" y="646" text-anchor="middle" class="tiny">input() / query string</text>
+  </g>
+
+  <g class="appearG">
+    <rect x="450" y="544" width="150" height="120" rx="22" fill="url(#queryGrad)" stroke="#103f37" stroke-width="1.6" filter="url(#softShadow)"/>
+    <text x="525" y="581" text-anchor="middle" font-size="24" font-weight="700" fill="#f3fffb">查询向量</text>
+    <text x="525" y="607" text-anchor="middle" class="tiny" fill="#f3fffb">MilvusVectorStore.search()</text>
+    <text x="525" y="626" text-anchor="middle" class="tiny" fill="#f3fffb">embedder.encode([query])</text>
+    <text x="525" y="645" text-anchor="middle" class="tiny" fill="#f3fffb">同模型编码</text>
+  </g>
+
+  <g class="appearH">
+    <rect x="770" y="544" width="150" height="120" rx="22" fill="url(#queryGrad)" stroke="#103f37" stroke-width="1.6" filter="url(#softShadow)"/>
+    <text x="845" y="579" text-anchor="middle" font-size="24" font-weight="700" fill="#f3fffb">相似检索</text>
+    <text x="845" y="606" text-anchor="middle" class="tiny" fill="#f3fffb">collection.search(...)</text>
+    <text x="845" y="625" text-anchor="middle" class="tiny" fill="#f3fffb">metric_type = COSINE</text>
+    <text x="845" y="644" text-anchor="middle" class="tiny" fill="#f3fffb">top_k / expr filter</text>
+  </g>
+
+  <g class="appearI">
+    <rect x="1098" y="544" width="150" height="120" rx="22" fill="#f6fcfb" stroke="#1f7a6b" stroke-width="1.8" filter="url(#softShadow)"/>
+    <text x="1173" y="579" text-anchor="middle" font-size="24" font-weight="700" fill="#174f45">结果组装</text>
+    <text x="1173" y="605" text-anchor="middle" class="tiny">RetrievalResult(text, source, score)</text>
+    <text x="1173" y="624" text-anchor="middle" class="tiny">main.py 打印 Top-K</text>
+    <text x="1173" y="643" text-anchor="middle" class="tiny">get_context() 拼接上下文</text>
+  </g>
+
+  <g class="appearJ">
+    <path d="M250 604 L450 604" class="flowCool" marker-end="url(#arrowCool)"/>
+    <path d="M600 604 L770 604" class="flowCool" marker-end="url(#arrowCool)"/>
+    <path d="M920 604 L1098 604" class="flowCool" marker-end="url(#arrowCool)"/>
+    <path d="M1170 660 C1160 720, 1040 748, 905 748" class="flowSlate" marker-end="url(#arrowSlate)"/>
+    <circle r="8" fill="#1f7a6b">
+      <animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#p-query-1"/>
+      </animateMotion>
+    </circle>
+    <circle r="8" fill="#1f7a6b">
+      <animateMotion dur="4.8s" begin="1.0s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#p-query-2"/>
+      </animateMotion>
+    </circle>
+    <circle r="8" fill="#1f7a6b">
+      <animateMotion dur="4.8s" begin="2.0s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#p-query-3"/>
+      </animateMotion>
+    </circle>
+    <circle r="7" fill="#284b63">
+      <animateMotion dur="3.8s" begin="2.8s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#p-query-4"/>
+      </animateMotion>
+    </circle>
+  </g>
+
+  <g class="pulse">
+    <rect x="776" y="720" width="255" height="84" rx="22" fill="#f0f7fb" stroke="#284b63" stroke-width="1.6" filter="url(#softShadow)"/>
+    <text x="903" y="753" text-anchor="middle" font-size="23" font-weight="700" fill="#284b63">上下文输出</text>
+    <text x="903" y="776" text-anchor="middle" class="tiny">[来源: xxx] + chunk text + separator</text>
+    <text x="903" y="795" text-anchor="middle" class="tiny">供后续 LLM 使用，但仓库里未真正发起生成调用</text>
+  </g>
+
+  <g class="appearC">
+    <rect x="1230" y="188" width="160" height="640" rx="26" class="panel"/>
+    <text x="1310" y="228" text-anchor="middle" class="caption">代码入口</text>
+
+    <rect x="1250" y="250" width="120" height="74" rx="16" fill="#fff3ea" stroke="#cf5c36" stroke-width="1.4"/>
+    <text x="1310" y="279" text-anchor="middle" class="mono small">main.py</text>
+    <text x="1310" y="300" text-anchor="middle" class="tiny">完整演示</text>
+
+    <rect x="1250" y="346" width="120" height="74" rx="16" fill="#fff3ea" stroke="#cf5c36" stroke-width="1.4"/>
+    <text x="1310" y="375" text-anchor="middle" class="mono small">index_with_mirror.py</text>
+    <text x="1310" y="396" text-anchor="middle" class="tiny">简化索引脚本</text>
+
+    <rect x="1250" y="442" width="120" height="74" rx="16" fill="#ecfbf7" stroke="#1f7a6b" stroke-width="1.4"/>
+    <text x="1310" y="471" text-anchor="middle" class="mono small">rag_query.py</text>
+    <text x="1310" y="492" text-anchor="middle" class="tiny">简化查询脚本</text>
+
+    <rect x="1250" y="540" width="120" height="158" rx="16" fill="#eef5f9" stroke="#284b63" stroke-width="1.4"/>
+    <text x="1310" y="570" text-anchor="middle" class="mono tiny">modules/</text>
+    <text x="1310" y="594" text-anchor="middle" class="tiny">document_splitter.py</text>
+    <text x="1310" y="615" text-anchor="middle" class="tiny">milvus_store.py</text>
+    <text x="1310" y="636" text-anchor="middle" class="tiny">rag_retriever.py</text>
+    <text x="1310" y="668" text-anchor="middle" class="tiny">核心抽象都在这里</text>
+
+    <line x1="1310" y1="324" x2="1310" y2="346" stroke="#8d6a47" stroke-width="1.4"/>
+    <line x1="1310" y1="420" x2="1310" y2="442" stroke="#8d6a47" stroke-width="1.4"/>
+    <line x1="1310" y1="516" x2="1310" y2="540" stroke="#8d6a47" stroke-width="1.4"/>
+
+    <text x="1310" y="748" text-anchor="middle" class="tiny">`HybridRetriever` 仍是 TODO</text>
+    <text x="1310" y="770" text-anchor="middle" class="tiny">README 里“Generation”比代码更完整</text>
+  </g>
+
+  <g class="appearH">
+    <rect x="88" y="742" width="610" height="76" rx="22" fill="#fff7ec" stroke="#a47639" stroke-width="1.4" filter="url(#softShadow)"/>
+    <text x="112" y="772" class="small" font-weight="700">代码和图的对应关系</text>
+    <text x="112" y="796" class="tiny">1. `create_retriever()` 负责把 splitter + vector store 装起来。</text>
+    <text x="112" y="814" class="tiny">2. `index_documents()` 负责 load → split → embed → insert。</text>
+    <text x="422" y="796" class="tiny">3. `retrieve()` 负责 query embed → Milvus search → format result。</text>
+    <text x="422" y="814" class="tiny">4. `get_context()` 只拼文本，不调用大模型。</text>
+  </g>
+</svg>
